@@ -24,7 +24,7 @@ module.exports = {
 		if (self.config.host_companion) {
 			self.log(
 				'info',
-				`Opening Connection to Companion Satellite API: ${self.config.host_companion}:${self.config.port_companion}`
+				`Opening Connection to Companion Satellite API: ${self.config.host_companion}:${self.config.port_companion}`,
 			)
 
 			self.SOCKET_COMPANION = new TCPHelper(self.config.host_companion, self.config.port_companion)
@@ -51,7 +51,7 @@ module.exports = {
 			if (self.config.useAllChannelsAsSurfaces) {
 				for (let i = 1; i <= 16; i++) {
 					self.sendCompanionSatelliteCommand(
-						`REMOVE-DEVICE DEVICEID=${self.DEVICE_ID}-ch${i.toString().padStart(2, '0')}`
+						`REMOVE-DEVICE DEVICEID=${self.DEVICE_ID}-ch${i.toString().padStart(2, '0')}`,
 					)
 				}
 			} else {
@@ -85,12 +85,12 @@ module.exports = {
 					if (self.config.useAllChannelsAsSurfaces) {
 						for (let i = 1; i <= 16; i++) {
 							self.sendCompanionSatelliteCommand(
-								`ADD-DEVICE DEVICEID=${self.DEVICEID}-ch${i.toString().padStart(2, '0')} PRODUCT_NAME="${productName}" KEYS_TOTAL=${self.config.maxKeys} BITMAPS=false COLORS=false TEXT=false`
+								`ADD-DEVICE DEVICEID=${self.DEVICEID}-ch${i.toString().padStart(2, '0')} PRODUCT_NAME="${productName}" KEYS_TOTAL=${self.config.maxKeys} BITMAPS=false COLORS=false TEXT=false`,
 							)
 						}
 					} else {
 						self.sendCompanionSatelliteCommand(
-							`ADD-DEVICE DEVICEID=${self.DEVICEID} PRODUCT_NAME="${productName}" KEYS_TOTAL=${self.config.maxKeys} BITMAPS=false COLORS=false TEXT=false`
+							`ADD-DEVICE DEVICEID=${self.DEVICEID} PRODUCT_NAME="${productName}" KEYS_TOTAL=${self.config.maxKeys} BITMAPS=false COLORS=false TEXT=false`,
 						)
 					}
 					continue
