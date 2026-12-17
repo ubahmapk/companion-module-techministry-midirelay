@@ -74,7 +74,8 @@ class midirelayInstance extends InstanceBase {
 		}
 
 		let listObj = {}
-		//build MIDI Show Control Device ID list
+		//build MIDI Show Control Device ID list (start empty, or every settings change adds the list again)
+		this.MSC_deviceid = []
 		for (let i = 0; i < 112; i++) {
 			listObj = {}
 			listObj.id = i
@@ -98,6 +99,8 @@ class midirelayInstance extends InstanceBase {
 
 		if (this.config.useAsSurface) {
 			this.initSurface()
+		} else {
+			this.CompanionSatellite_Close()
 		}
 
 		this.initActions()
