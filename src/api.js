@@ -163,11 +163,11 @@ module.exports = {
 										if (self.config.useAllChannelsAsSurfaces) {
 											//send the key press to the appropriate surface based on the channel
 											self.sendCompanionSatelliteCommand(
-												`KEY-PRESS DEVICEID=${self.DEVICEID}-ch${midiObj.channel.toString().padStart(2, '0')} KEY=${keyNumber} PRESSED=${keyState}`
+												`KEY-PRESS DEVICEID=${self.DEVICEID}-ch${midiObj.channel.toString().padStart(2, '0')} KEY=${keyNumber} PRESSED=${keyState}`,
 											)
 										} else {
 											self.sendCompanionSatelliteCommand(
-												`KEY-PRESS DEVICEID=${self.DEVICEID} KEY=${keyNumber} PRESSED=${keyState}`
+												`KEY-PRESS DEVICEID=${self.DEVICEID} KEY=${keyNumber} PRESSED=${keyState}`,
 											)
 										}
 									}
