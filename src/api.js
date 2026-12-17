@@ -113,6 +113,13 @@ module.exports = {
 				self.socket.on('midi_back', function (midiObj) {
 					if (self.config.midiPort == midiObj.midiport) {
 						//only care about the midi port we are listening to
+
+						//MIDI defines a Note On with velocity 0 as a Note Off (many keyboards and controllers send it
+						//instead of a real Note Off), so treat the two the same for variables, feedback and the surface
+						if (midiObj.midicommand == 'noteon' && parseInt(midiObj.velocity) === 0) {
+							midiObj.midicommand = 'noteoff'
+						}
+
 						self.midiObj = midiObj
 						let channel = midiObj.channel + 1
 
