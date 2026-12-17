@@ -475,7 +475,10 @@ module.exports = {
 				},
 				{
 					type: 'textinput',
-					label: 'SysEx MIDI Message in hexadecimal or decimal, separated by spaces or commas',
+					label:
+						'SysEx MIDI Message: decimal bytes, or hexadecimal bytes starting with 0x, separated by commas or spaces',
+					tooltip:
+						'For example 240, 126, 127, 9, 1, 247 or 0xF0 0x7E 0x7F 0x09 0x01 0xF7. Hexadecimal bytes need the 0x. Separating the bytes with spaces needs midi-relay 3.8.1 or newer; older versions only accept commas.',
 					id: 'message',
 					default: '0',
 				},
