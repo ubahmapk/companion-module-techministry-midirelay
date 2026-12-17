@@ -72,7 +72,7 @@ module.exports = {
 					if (status == false) {
 						self.updateStatus(InstanceStatus.UnknownWarning)
 						self.STATUS.information = 'Control has been disabled via midi-relay.'
-						self.log('warning', 'Control has been disabled via midi-relay.')
+						self.log('warn', 'Control has been disabled via midi-relay.')
 					} else {
 						self.updateStatus(InstanceStatus.Ok)
 						self.STATUS.information = 'Control has been enabled via midi-relay.'
@@ -222,7 +222,7 @@ module.exports = {
 					self.socket.emit(cmd)
 				}
 			} else {
-				debug('Unable to send: Not connected to midi-relay.')
+				self.log('debug', 'Unable to send: Not connected to midi-relay.')
 
 				if (self.config.verbose) {
 					self.log('warn', 'Unable to send: Not connected to midi-relay.')
@@ -239,7 +239,8 @@ module.exports = {
 			if (arg1 !== null && arg1 !== undefined) {
 				if (arg1 && typeof arg1 !== 'object') {
 					url += '/' + arg1
-				} else {
+				} else if (cmd != 'refresh') {
+					//refresh is a GET in every midi-relay version; only newer versions also accept a POST
 					shouldPost = true
 				}
 			}
@@ -250,7 +251,7 @@ module.exports = {
 
 			if (self.config.verbose) {
 				self.log('info', 'Sending: ' + url)
-				self.log('info', 'Via ' + shouldPost ? 'POST' : 'GET')
+				self.log('info', 'Via ' + (shouldPost ? 'POST' : 'GET'))
 			}
 
 			if (shouldPost) {
@@ -269,7 +270,9 @@ module.exports = {
 						//if cmd was "midi_outputs", store outputs
 						if (cmd == 'version') {
 							if (response.data) {
-								self.log('info', 'Midi-relay version: ' + response.data)
+								//newer versions answer with {"version": "x.y.z"}, older ones with the bare version
+								let version = typeof response.data == 'object' ? response.data.version : response.data
+								self.log('info', 'Midi-relay version: ' + version)
 								self.updateStatus(InstanceStatus.Ok)
 							}
 							return
