@@ -80,12 +80,13 @@ module.exports = {
 					id: 'value',
 					default: 127,
 					min: 0,
-					max: 127,
+					max: 16383, //pitch bend is 14-bit, the other messages go up to 127
 					required: true,
 					range: false,
 					isVisible: (options) =>
 						options.midicommand == 'cc' ||
 						options.midicommand == 'pc' ||
+						options.midicommand == 'pressure' ||
 						options.midicommand == 'pitchbend' ||
 						options.midicommand == 'aftertouch',
 				},
@@ -113,7 +114,7 @@ module.exports = {
 					if (
 						self.midiObj.midiport == opt.midiport &&
 						self.midiObj.midicommand == opt.midicommand &&
-						self.midiObj.channel == channel
+						(opt.midicommand == 'sysex' || self.midiObj.channel == channel) //a SysEx message has no channel
 					) {
 						if (opt.midicommand == 'noteon' || opt.midicommand == 'noteoff') {
 							if (self.midiObj.note == opt.note && self.midiObj.velocity == opt.velocity) {
@@ -132,7 +133,8 @@ module.exports = {
 								return true
 							}
 						} else if (opt.midicommand == 'sysex') {
-							if (self.midiObj.midiraw == opt.midiraw) {
+							//compare the bytes, ignoring spaces, as shown in the Last MIDI Raw variable (e.g. 240,126,9,247)
+							if (String(self.midiObj.rawmessage).replace(/\s/g, '') == String(opt.midiraw).replace(/\s/g, '')) {
 								return true
 							}
 						}
