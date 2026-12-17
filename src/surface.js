@@ -51,11 +51,11 @@ module.exports = {
 			if (self.config.useAllChannelsAsSurfaces) {
 				for (let i = 1; i <= 16; i++) {
 					self.sendCompanionSatelliteCommand(
-						`REMOVE-DEVICE DEVICEID=${self.DEVICE_ID}-ch${i.toString().padStart(2, '0')}`,
+						`REMOVE-DEVICE DEVICEID=${self.DEVICEID}-ch${i.toString().padStart(2, '0')}`,
 					)
 				}
 			} else {
-				self.sendCompanionSatelliteCommand(`REMOVE-DEVICE DEVICEID=${this.DEVICE_ID}`)
+				self.sendCompanionSatelliteCommand(`REMOVE-DEVICE DEVICEID=${this.DEVICEID}`)
 			}
 
 			self.sendCompanionSatelliteCommand('QUIT')
@@ -116,6 +116,7 @@ module.exports = {
 	startCompanionSatellitePing() {
 		let self = this
 
+		clearInterval(self.COMPANION_PING_INTERVAL) //never run two pings after a settings change
 		self.COMPANION_PING_INTERVAL = setInterval(function () {
 			self.sendCompanionSatelliteCommand('PING')
 		}, 100)
