@@ -28,6 +28,16 @@ function getValidValue(value) {
 	return value
 }
 
+function getValidPitchBend(value) {
+	//pitch bend is a 14-bit value, 8192 is the centre (no bend)
+	value = parseInt(value)
+	if (value < 0 || value > 16383) {
+		value = 8192
+	}
+
+	return value
+}
+
 module.exports = {
 	// ##########################
 	// #### Instance Actions ####
@@ -329,6 +339,7 @@ module.exports = {
 		}
 
 		actions.pitchbend = {
+			name: 'Send Pitch Bend / Pitch Wheel',
 			options: [
 				{
 					type: 'dropdown',
@@ -348,15 +359,15 @@ module.exports = {
 				},
 				{
 					type: 'textinput',
-					label: 'Value',
+					label: 'Value (0 to 16383, 8192 is the centre)',
 					id: 'value',
-					default: '100',
+					default: '8192',
 					useVariables: true,
 				},
 			],
 			callback: async (event) => {
 				let channel = getValidChannel(await this.parseVariablesInString(event.options.channel))
-				let value = getValidValue(await this.parseVariablesInString(event.options.value))
+				let value = getValidPitchBend(await this.parseVariablesInString(event.options.value))
 
 				midiObj = {
 					midiport: event.options.midiport,
