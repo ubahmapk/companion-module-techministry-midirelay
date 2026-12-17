@@ -92,9 +92,7 @@ module.exports = {
 							self.STATUS.lastMidiDateTime = new Date()
 							self.STATUS.lastMidiCommand = midiObj.midicommand || ''
 							;((self.STATUS.lastMidiMessageType = ''),
-								(self.STATUS.lastMidiChannel = midiObj.channel || 0),
-								//inc the channel because it's zero based
-								//self.STATUS.lastMidiChannel++;
+								(self.STATUS.lastMidiChannel = channel), //the channel as shown on the device, 1 to 16
 								(self.STATUS.lastMidiNote = ''))
 							self.STATUS.lastMidiVelocity = ''
 							self.STATUS.lastMidiValue = ''
