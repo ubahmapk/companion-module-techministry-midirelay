@@ -82,6 +82,27 @@ module.exports = {
 					self.checkFeedbacks()
 				})
 
+				self.socket.on('result', function (data) {
+					//midi-relay answers every send with a result. Success is quiet; a refusal is logged so it is not silent.
+					let result = data && data.result
+					if (!result) {
+						return
+					}
+					if (result.endsWith('successfully') || result == 'refresh-command-sent') {
+						self.log('debug', 'midi-relay: ' + result)
+						return
+					}
+
+					const reasons = {
+						'remote-control-disabled': 'Remote control is turned off in midi-relay.',
+						'invalid-midi-message': 'The message is not valid (check the channel, note, value, device ID or bytes).',
+						'invalid-midi-command': 'The message type is not known to this version of midi-relay.',
+						'invalid-midi-port': 'That MIDI port was not found. Refresh the MIDI ports and choose it again.',
+					}
+					let reason = reasons[result] || (data.message ? String(data.message) : '')
+					self.log('warn', 'midi-relay did not send the message: ' + result + (reason ? '. ' + reason : ''))
+				})
+
 				self.socket.on('midi_back', function (midiObj) {
 					if (self.config.midiPort == midiObj.midiport) {
 						//only care about the midi port we are listening to
