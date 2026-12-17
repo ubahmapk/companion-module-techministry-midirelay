@@ -138,9 +138,9 @@ module.exports = {
 									self.STATUS.lastMidiMessageType = 'Pitch Bend'
 									self.STATUS.lastMidiValue = midiObj.value
 									break
-									break
 								case 'sysex':
 									self.STATUS.lastMidiMessageType = 'System Exclusive'
+									break
 								default:
 									midiObj.midicommand = 'unsupported'
 									break
