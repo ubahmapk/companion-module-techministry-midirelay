@@ -22,4 +22,4 @@ You can select from the following actions:
 - Send Channel Pressure / Aftertouch
 - Send Pitch Bend / Pitch Wheel
 - Send MIDI Show Control (MSC)
-- Send SysEx Message (Hexadecimal or Decimal)
+- Send SysEx Message (Hexadecimal or Decimal). Write the bytes in decimal, or in hexadecimal with a `0x` in front (for example `240, 126, 127, 9, 1, 247` or `0xF0 0x7E 0x7F 0x09 0x01 0xF7`). Separate them with commas, or with spaces if midi-relay is 3.8.1 or newer. A byte that cannot be read, such as hexadecimal without the `0x`, makes midi-relay refuse the message.
