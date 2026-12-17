@@ -7,6 +7,13 @@ module.exports = {
 	initConnection: function () {
 		let self = this
 
+		//close the previous connection first, or every settings change leaves another one open
+		if (self.socket !== undefined) {
+			self.socket.removeAllListeners()
+			self.socket.disconnect()
+			delete self.socket
+		}
+
 		if (self.config.host) {
 			if (self.config.protocol == '3') {
 				self.log('info', `Opening connection to midi-relay: ${self.config.host}:${self.config.port}`)
@@ -163,7 +170,7 @@ module.exports = {
 										if (self.config.useAllChannelsAsSurfaces) {
 											//send the key press to the appropriate surface based on the channel
 											self.sendCompanionSatelliteCommand(
-												`KEY-PRESS DEVICEID=${self.DEVICEID}-ch${midiObj.channel.toString().padStart(2, '0')} KEY=${keyNumber} PRESSED=${keyState}`,
+												`KEY-PRESS DEVICEID=${self.DEVICEID}-ch${(midiObj.channel + 1).toString().padStart(2, '0')} KEY=${keyNumber} PRESSED=${keyState}`,
 											)
 										} else {
 											self.sendCompanionSatelliteCommand(
